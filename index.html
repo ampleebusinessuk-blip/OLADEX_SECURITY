@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>OLADEX SECURITY LTD — Dashboard</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<link rel="stylesheet" href="https://unpkg.com/lucide-static@latest/font/lucide.css" />
+<style>
+  body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+  .scrollbar-hide::-webkit-scrollbar { display: none; }
+  .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+  .nav-item.active { background: rgba(59,130,246,0.15); color: #60a5fa; border-left: 3px solid #3b82f6; }
+  .nav-item:hover { background: rgba(255,255,255,0.05); }
+  .kpi-card { transition: transform .15s ease; }
+  .kpi-card:hover { transform: translateY(-2px); }
+  .map-bg {
+    background-image:
+      linear-gradient(rgba(59,130,246,.08) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(59,130,246,.08) 1px, transparent 1px),
+      linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+    background-size: 20px 20px, 20px 20px, 100% 100%;
+  }
+</style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+<div class="flex h-screen overflow-hidden">
+
+  <!-- Sidebar -->
+  <aside class="w-64 bg-slate-900 text-slate-300 flex flex-col flex-shrink-0">
+    <div class="px-5 py-5 border-b border-slate-800">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-blue-500 to-blue-700 flex items-center justify-center">
+          <i class="lucide lucide-shield text-white text-xl"></i>
+        </div>
+        <div>
+          <div class="text-white font-bold text-sm leading-tight">OLADEX SECURITY LTD</div>
+          <div class="text-[10px] text-slate-400 uppercase tracking-wider">Security Solutions</div>
+        </div>
+      </div>
+    </div>
+
+    <nav class="flex-1 overflow-y-auto py-3 scrollbar-hide text-sm">
+      <a class="nav-item active flex items-center gap-3 px-5 py-2.5"><i class="lucide lucide-layout-dashboard"></i>Dashboard</a>
+      <a class="nav-item flex items-center gap-3 px-5 py-2.5"><i class="lucide lucide-users"></i>Leads & Clients</a>
+      <a class="nav-item flex items-center gap-3 px-5 py-2.5"><i class="lucide lucide-map-pin"></i>Sites</a>
+      <a class="nav-item flex items-center gap-3 px-5 py-2.5"><i class="lucide lucide-file-text"></i>Contracts</a>
+      <a class="nav-item flex items-center gap-3 px-5 py-2.5"><i class="lucide lucide-shield-check"></i>Guard Management</a>
+      <a class="nav-item flex items-center gap-3 px-5 py-2.5"><i class="lucide lucide-calendar"></i>Scheduling</a>
+      <a class="nav-item flex items-center gap-3 px-5 py-2.5"><i class="lucide lucide-clock"></i>Attendance</a>
+      <a class="nav-item flex items-center gap-3 px-5 py-2.5"><i class="lucide lucide-alert-triangle"></i>Incidents</a>
+      <a class="nav-item flex items-center gap-3 px-5 py-2.5"><i class="lucide lucide-footprints"></i>Patrol Management</a>
+      <a class="nav-item flex items-center gap-3 px-5 py-2.5"><i class="lucide lucide-package"></i>Inventory</a>
+      <a class="nav-item flex items-center gap-3 px-5 py-2.5"><i class="lucide lucide-truck"></i>Dispatch & Tracking</a>
+      <a class="nav-item flex items-center gap-3 px-5 py-2.5"><i class="lucide lucide-timer"></i>Time Clock</a>
+      <a class="nav-item flex items-center gap-3 px-5 py-2.5"><i class="lucide lucide-receipt"></i>Billing & Invoices</a>
+      <a class="nav-item flex items-center gap-3 px-5 py-2.5"><i class="lucide lucide-bar-chart-3"></i>Reports & Analytics</a>
+      <a class="nav-item flex items-center gap-3 px-5 py-2.5"><i class="lucide lucide-briefcase"></i>HR & Payroll</a>
+      <a class="nav-item flex items-center gap-3 px-5 py-2.5"><i class="lucide lucide-clipboard-check"></i>Compliance</a>
+      <a class="nav-item flex items-center gap-3 px-5 py-2.5"><i class="lucide lucide-settings"></i>System Settings</a>
+    </nav>
+
+    <div class="p-4 border-t border-slate-800">
+      <div class="bg-slate-800 rounded-lg p-3 flex items-center gap-3">
+        <div class="w-9 h-9 rounded-full bg-blue-600 flex items-center justify-center"><i class="lucide lucide-message-circle text-white"></i></div>
+        <div>
+          <div class="text-xs text-white font-medium">Need Help?</div>
+          <div class="text-[10px] text-slate-400">Contact Support</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <main class="flex-1 overflow-y-auto">
+    <!-- Top bar -->
+    <header class="bg-white border-b border-slate-200 px-6 py-4 flex items-center justify-between sticky top-0 z-10">
+      <div>
+        <h1 class="text-2xl font-bold text-slate-900">Dashboard</h1>
+        <p class="text-xs text-slate-500 mt-0.5">Welcome back, Admin. Here's what's happening with your operations today.</p>
+      </div>
+      <div class="flex items-center gap-4">
+        <div class="relative">
+          <i class="lucide lucide-search absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+          <input type="text" placeholder="Search guards, sites..." class="pl-9 pr-4 py-2 w-64 text-sm bg-slate-100 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" />
+        </div>
+        <button class="relative p-2 hover:bg-slate-100 rounded-lg">
+          <i class="lucide lucide-bell text-slate-600"></i>
+          <span class="absolute top-1 right-1 w-2 h-2 bg-red-500 rounded-full"></span>
+        </button>
+        <div class="flex items-center gap-2">
+          <div class="w-9 h-9 rounded-full bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center text-white text-sm font-semibold">AU</div>
+          <div class="hidden md:block">
+            <div class="text-sm font-semibold text-slate-900 leading-tight">Admin User</div>
+            <div class="text-[10px] text-slate-500">Super Administrator</div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Content -->
+    <div class="p-6 space-y-6">
+
+      <!-- KPI cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+        <div class="kpi-card bg-white rounded-xl p-4 border border-slate-200">
+          <div class="flex items-start justify-between mb-3">
+            <div class="w-10 h-10 rounded-lg bg-blue-100 flex items-center justify-center"><i class="lucide lucide-shield-check text-blue-600"></i></div>
+            <span class="text-[10px] text-green-600 font-semibold bg-green-50 px-2 py-1 rounded-full">+12%</span>
+          </div>
+          <div class="text-xs text-slate-500">Active Guards</div>
+          <div class="text-2xl font-bold text-slate-900 mt-1">128</div>
+          <div class="text-[10px] text-slate-400 mt-1">vs last month</div>
+        </div>
+        <div class="kpi-card bg-white rounded-xl p-4 border border-slate-200">
+          <div class="flex items-start justify-between mb-3">
+            <div class="w-10 h-10 rounded-lg bg-green-100 flex items-center justify-center"><i class="lucide lucide-map-pin text-green-600"></i></div>
+            <span class="text-[10px] text-green-600 font-semibold bg-green-50 px-2 py-1 rounded-full">+8%</span>
+          </div>
+          <div class="text-xs text-slate-500">Sites Covered</div>
+          <div class="text-2xl font-bold text-slate-900 mt-1">356</div>
+          <div class="text-[10px] text-slate-400 mt-1">vs last month</div>
+        </div>
+        <div class="kpi-card bg-white rounded-xl p-4 border border-slate-200">
+          <div class="flex items-start justify-between mb-3">
+            <div class="w-10 h-10 rounded-lg bg-orange-100 flex items-center justify-center"><i class="lucide lucide-alert-triangle text-orange-600"></i></div>
+            <span class="text-[10px] text-red-600 font-semibold bg-red-50 px-2 py-1 rounded-full">-5%</span>
+          </div>
+          <div class="text-xs text-slate-500">Active Incidents</div>
+          <div class="text-2xl font-bold text-slate-900 mt-1">98</div>
+          <div class="text-[10px] text-slate-400 mt-1">vs last month</div>
+        </div>
+        <div class="kpi-card bg-white rounded-xl p-4 border border-slate-200">
+          <div class="flex items-start justify-between mb-3">
+            <div class="w-10 h-10 rounded-lg bg-purple-100 flex items-center justify-center"><i class="lucide lucide-ticket text-purple-600"></i></div>
+            <span class="text-[10px] text-blue-600 font-semibold bg-blue-50 px-2 py-1 rounded-full">+3</span>
+          </div>
+          <div class="text-xs text-slate-500">Open Tickets</div>
+          <div class="text-2xl font-bold text-slate-900 mt-1">7</div>
+          <div class="text-[10px] text-slate-400 mt-1">new today</div>
+        </div>
+        <div class="kpi-card bg-white rounded-xl p-4 border border-slate-200">
+          <div class="flex items-start justify-between mb-3">
+            <div class="w-10 h-10 rounded-lg bg-red-100 flex items-center justify-center"><i class="lucide lucide-pound-sterling text-red-600"></i></div>
+            <span class="text-[10px] text-green-600 font-semibold bg-green-50 px-2 py-1 rounded-full">+15%</span>
+          </div>
+          <div class="text-xs text-slate-500">Monthly Revenue</div>
+          <div class="text-2xl font-bold text-slate-900 mt-1">£248,450</div>
+          <div class="text-[10px] text-slate-400 mt-1">vs last month</div>
+        </div>
+      </div>
+
+      <!-- Row 2: Attendance / Incidents / Compliance / Alerts -->
+      <div class="grid grid-cols-1 lg:grid-cols-4 gap-4">
+        <!-- Attendance -->
+        <div class="bg-white rounded-xl p-5 border border-slate-200">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="font-semibold text-sm text-slate-900">Guard Attendance Overview</h3>
+          </div>
+          <div class="relative h-40">
+            <canvas id="attendanceChart"></canvas>
+            <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+              <div class="text-2xl font-bold text-slate-900">356</div>
+              <div class="text-[10px] text-slate-500">Total Guards</div>
+            </div>
+          </div>
+          <div class="mt-4 space-y-1.5 text-xs">
+            <div class="flex justify-between"><span class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-green-500"></span>Present</span><span class="font-semibold">228</span></div>
+            <div class="flex justify-between"><span class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-blue-500"></span>On Duty</span><span class="font-semibold">98</span></div>
+            <div class="flex justify-between"><span class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-slate-300"></span>Off Duty</span><span class="font-semibold">30</span></div>
+          </div>
+        </div>
+
+        <!-- Incidents -->
+        <div class="bg-white rounded-xl p-5 border border-slate-200 lg:col-span-2">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="font-semibold text-sm text-slate-900">Incidents Overview</h3>
+            <select class="text-xs border border-slate-200 rounded-md px-2 py-1">
+              <option>Last 7 days</option>
+              <option>Last 30 days</option>
+            </select>
+          </div>
+          <div class="h-48"><canvas id="incidentsChart"></canvas></div>
+        </div>
+
+        <!-- Compliance + Alerts -->
+        <div class="space-y-4">
+          <div class="bg-white rounded-xl p-5 border border-slate-200">
+            <h3 class="font-semibold text-sm text-slate-900 mb-2">Patrol Compliance</h3>
+            <div class="relative h-24 flex items-center justify-center">
+              <canvas id="complianceChart"></canvas>
+              <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+                <div class="text-2xl font-bold text-green-600">92%</div>
+                <div class="text-[10px] text-slate-500">Excellent</div>
+              </div>
+            </div>
+          </div>
+          <div class="bg-white rounded-xl p-4 border border-slate-200">
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="font-semibold text-xs text-slate-900">Critical Alerts</h3>
+              <span class="text-[10px] bg-red-100 text-red-600 px-2 py-0.5 rounded-full font-semibold">3 New</span>
+            </div>
+            <ul class="space-y-2 text-[11px]">
+              <li class="flex gap-2"><i class="lucide lucide-alert-circle text-red-500 mt-0.5"></i><div><div class="font-semibold text-slate-800">Guard not responding</div><div class="text-slate-500">Site B-204 · 5 min ago</div></div></li>
+              <li class="flex gap-2"><i class="lucide lucide-alert-triangle text-orange-500 mt-0.5"></i><div><div class="font-semibold text-slate-800">Patrol missed</div><div class="text-slate-500">Site C-117 · 12 min ago</div></div></li>
+            </ul>
+            <button class="mt-3 w-full text-[10px] bg-red-50 text-red-600 font-semibold py-1.5 rounded-md hover:bg-red-100">View All Alerts</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Row 3: Sites / Map / Schedule -->
+      <div class="grid grid-cols-1 lg:grid-cols-4 gap-4">
+        <!-- Site Status -->
+        <div class="bg-white rounded-xl p-5 border border-slate-200 lg:col-span-2">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="font-semibold text-sm text-slate-900">Site Status</h3>
+            <a class="text-[11px] text-blue-600 font-semibold cursor-pointer">View All</a>
+          </div>
+          <table class="w-full text-xs">
+            <thead>
+              <tr class="text-left text-slate-500 border-b border-slate-100">
+                <th class="py-2 font-medium">Site Name</th>
+                <th class="py-2 font-medium">Status</th>
+                <th class="py-2 font-medium">Guards</th>
+                <th class="py-2 font-medium">Last Patrol</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              <tr><td class="py-2.5 font-medium">Alpha Tower, Soho</td><td><span class="text-[10px] bg-green-100 text-green-700 px-2 py-0.5 rounded-full font-semibold">Secure</span></td><td>4</td><td class="text-slate-500">2 min ago</td></tr>
+              <tr><td class="py-2.5 font-medium">Bravo Plaza, City</td><td><span class="text-[10px] bg-green-100 text-green-700 px-2 py-0.5 rounded-full font-semibold">Secure</span></td><td>6</td><td class="text-slate-500">8 min ago</td></tr>
+              <tr><td class="py-2.5 font-medium">Canary Wharf HQ</td><td><span class="text-[10px] bg-yellow-100 text-yellow-700 px-2 py-0.5 rounded-full font-semibold">Patrol</span></td><td>8</td><td class="text-slate-500">12 min ago</td></tr>
+              <tr><td class="py-2.5 font-medium">Delta Warehouse</td><td><span class="text-[10px] bg-red-100 text-red-700 px-2 py-0.5 rounded-full font-semibold">Alert</span></td><td>2</td><td class="text-slate-500">25 min ago</td></tr>
+              <tr><td class="py-2.5 font-medium">Echo Retail Park</td><td><span class="text-[10px] bg-green-100 text-green-700 px-2 py-0.5 rounded-full font-semibold">Secure</span></td><td>3</td><td class="text-slate-500">5 min ago</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Live Tracking -->
+        <div class="bg-white rounded-xl p-5 border border-slate-200">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="font-semibold text-sm text-slate-900">Live Tracking</h3>
+            <span class="text-[10px] text-green-600 flex items-center gap-1"><span class="w-1.5 h-1.5 bg-green-500 rounded-full animate-pulse"></span>Live</span>
+          </div>
+          <div class="relative h-56 rounded-lg map-bg overflow-hidden">
+            <svg class="absolute inset-0 w-full h-full" viewBox="0 0 200 200" preserveAspectRatio="none">
+              <path d="M0,80 Q50,60 100,90 T200,70" stroke="#94a3b8" stroke-width="0.8" fill="none"/>
+              <path d="M30,0 Q60,80 90,110 T160,200" stroke="#94a3b8" stroke-width="0.8" fill="none"/>
+              <path d="M0,150 L200,140" stroke="#94a3b8" stroke-width="0.6" fill="none"/>
+            </svg>
+            <div class="absolute" style="top:25%;left:30%"><div class="w-3 h-3 bg-blue-500 rounded-full ring-4 ring-blue-200 animate-pulse"></div></div>
+            <div class="absolute" style="top:50%;left:55%"><div class="w-3 h-3 bg-green-500 rounded-full ring-4 ring-green-200"></div></div>
+            <div class="absolute" style="top:65%;left:25%"><div class="w-3 h-3 bg-red-500 rounded-full ring-4 ring-red-200 animate-pulse"></div></div>
+            <div class="absolute" style="top:35%;left:75%"><div class="w-3 h-3 bg-blue-500 rounded-full ring-4 ring-blue-200"></div></div>
+            <div class="absolute" style="top:75%;left:70%"><div class="w-3 h-3 bg-green-500 rounded-full ring-4 ring-green-200"></div></div>
+          </div>
+          <div class="mt-3 flex justify-between text-[10px] text-slate-500">
+            <span class="flex items-center gap-1"><span class="w-2 h-2 bg-green-500 rounded-full"></span>On Patrol</span>
+            <span class="flex items-center gap-1"><span class="w-2 h-2 bg-blue-500 rounded-full"></span>Stationed</span>
+            <span class="flex items-center gap-1"><span class="w-2 h-2 bg-red-500 rounded-full"></span>Alert</span>
+          </div>
+        </div>
+
+        <!-- Today's Schedule -->
+        <div class="bg-white rounded-xl p-5 border border-slate-200">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="font-semibold text-sm text-slate-900">Today's Schedule</h3>
+            <a class="text-[11px] text-blue-600 font-semibold cursor-pointer">View All</a>
+          </div>
+          <ul class="space-y-3 text-xs">
+            <li class="flex gap-3"><div class="w-1 bg-blue-500 rounded-full"></div><div class="flex-1"><div class="font-semibold text-slate-800">Morning Shift</div><div class="text-slate-500">06:00 — 14:00 · 42 guards</div></div><span class="text-[10px] text-green-600 font-semibold">Active</span></li>
+            <li class="flex gap-3"><div class="w-1 bg-purple-500 rounded-full"></div><div class="flex-1"><div class="font-semibold text-slate-800">Afternoon Shift</div><div class="text-slate-500">14:00 — 22:00 · 38 guards</div></div><span class="text-[10px] text-yellow-600 font-semibold">Pending</span></li>
+            <li class="flex gap-3"><div class="w-1 bg-slate-400 rounded-full"></div><div class="flex-1"><div class="font-semibold text-slate-800">Night Shift</div><div class="text-slate-500">22:00 — 06:00 · 48 guards</div></div><span class="text-[10px] text-slate-500 font-semibold">Scheduled</span></li>
+            <li class="flex gap-3"><div class="w-1 bg-orange-500 rounded-full"></div><div class="flex-1"><div class="font-semibold text-slate-800">Event Coverage</div><div class="text-slate-500">18:00 — 02:00 · 12 guards</div></div><span class="text-[10px] text-orange-600 font-semibold">Standby</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Row 4: Monthly Overview / Recent Activity -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <div class="bg-white rounded-xl p-5 border border-slate-200 lg:col-span-2">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="font-semibold text-sm text-slate-900">Monthly Overview</h3>
+            <select class="text-xs border border-slate-200 rounded-md px-2 py-1"><option>2026</option></select>
+          </div>
+          <div class="grid grid-cols-4 gap-3 mb-4">
+            <div><div class="text-[10px] text-slate-500">Revenue</div><div class="text-lg font-bold text-slate-900">£248,450</div></div>
+            <div><div class="text-[10px] text-slate-500">Expenses</div><div class="text-lg font-bold text-slate-900">£112,320</div></div>
+            <div><div class="text-[10px] text-slate-500">Profit</div><div class="text-lg font-bold text-green-600">£136,130</div></div>
+            <div><div class="text-[10px] text-slate-500">Pending</div><div class="text-lg font-bold text-slate-900">£45,230</div></div>
+          </div>
+          <div class="h-48"><canvas id="monthlyChart"></canvas></div>
+        </div>
+
+        <div class="bg-white rounded-xl p-5 border border-slate-200">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="font-semibold text-sm text-slate-900">Recent Activity</h3>
+            <a class="text-[11px] text-blue-600 font-semibold cursor-pointer">View All</a>
+          </div>
+          <ul class="space-y-3 text-xs">
+            <li class="flex gap-3"><div class="w-7 h-7 rounded-full bg-blue-100 flex items-center justify-center"><i class="lucide lucide-user-plus text-blue-600 text-xs"></i></div><div><div class="font-semibold text-slate-800">New guard onboarded</div><div class="text-[10px] text-slate-500">James Carter · 5 min ago</div></div></li>
+            <li class="flex gap-3"><div class="w-7 h-7 rounded-full bg-green-100 flex items-center justify-center"><i class="lucide lucide-check text-green-600 text-xs"></i></div><div><div class="font-semibold text-slate-800">Patrol completed</div><div class="text-[10px] text-slate-500">Site Bravo · 12 min ago</div></div></li>
+            <li class="flex gap-3"><div class="w-7 h-7 rounded-full bg-orange-100 flex items-center justify-center"><i class="lucide lucide-alert-triangle text-orange-600 text-xs"></i></div><div><div class="font-semibold text-slate-800">Incident reported</div><div class="text-[10px] text-slate-500">Site Delta · 25 min ago</div></div></li>
+            <li class="flex gap-3"><div class="w-7 h-7 rounded-full bg-purple-100 flex items-center justify-center"><i class="lucide lucide-file-text text-purple-600 text-xs"></i></div><div><div class="font-semibold text-slate-800">Contract signed</div><div class="text-[10px] text-slate-500">Acme Corp · 1 hr ago</div></div></li>
+            <li class="flex gap-3"><div class="w-7 h-7 rounded-full bg-red-100 flex items-center justify-center"><i class="lucide lucide-pound-sterling text-red-600 text-xs"></i></div><div><div class="font-semibold text-slate-800">Invoice paid</div><div class="text-[10px] text-slate-500">£12,400 · 2 hr ago</div></div></li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<script>
+Chart.defaults.font.family = "Inter, system-ui, sans-serif";
+Chart.defaults.font.size = 10;
+Chart.defaults.color = "#64748b";
+
+new Chart(document.getElementById('attendanceChart'), {
+  type: 'doughnut',
+  data: {
+    labels: ['Present','On Duty','Off Duty'],
+    datasets: [{ data:[228,98,30], backgroundColor:['#22c55e','#3b82f6','#cbd5e1'], borderWidth:0 }]
+  },
+  options: { cutout:'72%', plugins:{ legend:{display:false}}, responsive:true, maintainAspectRatio:false }
+});
+
+new Chart(document.getElementById('incidentsChart'), {
+  type: 'line',
+  data: {
+    labels: ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],
+    datasets: [
+      { label:'Resolved', data:[12,19,15,22,18,24,20], borderColor:'#22c55e', backgroundColor:'rgba(34,197,94,.1)', tension:.4, fill:true, borderWidth:2, pointRadius:3 },
+      { label:'Reported', data:[18,22,20,28,24,30,26], borderColor:'#ef4444', backgroundColor:'rgba(239,68,68,.1)', tension:.4, fill:true, borderWidth:2, pointRadius:3 }
+    ]
+  },
+  options: {
+    responsive:true, maintainAspectRatio:false,
+    plugins:{ legend:{position:'bottom', labels:{boxWidth:8, usePointStyle:true}} },
+    scales:{ y:{ grid:{color:'#f1f5f9'}, beginAtZero:true }, x:{ grid:{display:false}} }
+  }
+});
+
+new Chart(document.getElementById('complianceChart'), {
+  type: 'doughnut',
+  data: { datasets:[{ data:[92,8], backgroundColor:['#22c55e','#e2e8f0'], borderWidth:0, circumference:180, rotation:270 }] },
+  options:{ cutout:'78%', plugins:{legend:{display:false}}, responsive:true, maintainAspectRatio:false }
+});
+
+new Chart(document.getElementById('monthlyChart'), {
+  type: 'bar',
+  data: {
+    labels:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
+    datasets:[
+      { label:'Revenue', data:[180,195,210,225,240,248,260,255,248,250,245,248], backgroundColor:'#3b82f6', borderRadius:4 },
+      { label:'Expenses', data:[95,100,105,108,110,112,115,113,112,114,111,112], backgroundColor:'#ef4444', borderRadius:4 },
+      { label:'Profit', data:[85,95,105,117,130,136,145,142,136,136,134,136], backgroundColor:'#22c55e', borderRadius:4 }
+    ]
+  },
+  options:{
+    responsive:true, maintainAspectRatio:false,
+    plugins:{ legend:{position:'bottom', labels:{boxWidth:8, usePointStyle:true}} },
+    scales:{ y:{ grid:{color:'#f1f5f9'}}, x:{ grid:{display:false}} }
+  }
+});
+</script>
+</body>
+</html>
